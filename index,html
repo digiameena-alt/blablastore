@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Landing — Product</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1: #0f172a;
+      --accent-1: #7c3aed; /* violet */
+      --accent-2: #06b6d4; /* cyan */
+      --glass: rgba(255,255,255,0.06);
+      --card: rgba(255,255,255,0.03);
+      --muted: rgba(255,255,255,0.75);
+      --radius: 14px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      color: #e6edf3;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.14), transparent 8%),
+                  radial-gradient(900px 500px at 90% 90%, rgba(6,182,212,0.12), transparent 8%),
+                  linear-gradient(180deg,var(--bg-1), #071029 80%);
+      padding:36px 24px;
+      -webkit-font-variant-ligatures: none;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:24px;
+      margin-bottom:36px;
+    }
+
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+      background: linear-gradient(135deg,var(--accent-1),var(--accent-2));
+      box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+      font-weight:700;font-family:Poppins, Inter;color:white;font-size:18px;
+    }
+
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:rgba(230,237,243,0.8);text-decoration:none;font-weight:600;font-size:14px}
+    nav a:hover{opacity:0.9}
+
+    /* Hero */
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;
+    }
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);padding:36px;box-shadow:0 10px 30px rgba(2,6,23,0.6);
+      backdrop-filter: blur(8px);border:1px solid rgba(255,255,255,0.03)
+    }
+
+    h1{font-family:Poppins, Inter;font-size:40px;line-height:1.02;margin:0 0 12px}
+    h1 .accent{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    p.lead{margin:0 0 22px;color:var(--muted);font-size:16px}
+
+    .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{
+      padding:12px 18px;border-radius:12px;border:0;font-weight:700;cursor:pointer;
+      transition:transform .18s cubic-bezier(.2,.9,.3,1), box-shadow .18s;outline:none
+    }
+    .btn-primary{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;box-shadow:0 8px 30px rgba(124,58,237,0.18)}
+    .btn-primary:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(124,58,237,0.18)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .btn-ghost:hover{transform:translateY(-3px);}
+
+    /* Right panel */
+    .panel{
+      padding:22px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.035);box-shadow:0 8px 30px rgba(2,6,23,0.6);
+    }
+    .panel h3{margin:0 0 8px;font-size:18px}
+    .stat-list{display:flex;gap:12px;flex-wrap:wrap}
+    .stat{flex:1;min-width:120px;padding:12px;border-radius:10px;background:var(--card);border:1px solid rgba(255,255,255,0.02)}
+    .stat strong{display:block;font-size:18px}
+    .stat small{color:var(--muted)}
+
+    /* Features */
+    .features{margin-top:44px}
+    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .feature{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.008));padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);box-shadow:0 8px 24px rgba(2,6,23,0.45)}
+    .feature h4{margin:8px 0 6px}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Footer */
+    footer{margin-top:48px;padding:18px 0;color:rgba(230,237,243,0.6);font-size:13px;text-align:center}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .features-grid{grid-template-columns:repeat(2,1fr)}
+      header{flex-direction:column;align-items:flex-start}
+    }
+    @media (max-width:620px){
+      body{padding:20px}
+      h1{font-size:28px}
+      .features-grid{grid-template-columns:1fr}
+      .panel{order:2}
+    }
+
+    /* subtle entrance animations */
+    .fade-up{opacity:0;transform:translateY(10px);animation:fadeUp .7s ease forwards}
+    .delay-1{animation-delay:.08s}.delay-2{animation-delay:.18s}.delay-3{animation-delay:.28s}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    /* tiny accessibility focus styles */
+    .btn:focus{box-shadow:0 0 0 4px rgba(124,58,237,0.12)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <div style="font-weight:700">Mosaic</div>
+          <div style="font-size:12px;color:rgba(230,237,243,0.6)">Design · Product · Delight</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <button class="btn btn-primary" style="padding:10px 14px">Get started</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card fade-up delay-1">
+          <h1>Build beautiful interfaces — fast. <span class="accent">Ship with confidence.</span></h1>
+          <p class="lead">A minimal toolkit and starter landing to help you prototype and ship product pages that look modern and perform well across devices.</p>
+          <div class="cta-row">
+            <button class="btn btn-primary">Start free trial</button>
+            <button class="btn btn-ghost">Explore Docs →</button>
+          </div>
+
+          <div style="margin-top:24px;display:flex;gap:12px;align-items:center">
+            <div style="display:flex;gap:10px;align-items:center">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2l3 7h7l-5.5 4 2 7L12 17 5.5 20l2-7L2 9h7z'/></svg>" alt="star" style="width:36px;height:36px;border-radius:8px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));display:block;padding:6px;">
+              <div style="font-size:13px;color:var(--muted)"><strong style="display:block">Trusted by teams</strong><small>Scale from prototype to product</small></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel fade-up delay-2" aria-labelledby="panel-title">
+          <h3 id="panel-title">Quick snapshot</h3>
+          <div style="margin-bottom:12px;color:var(--muted);font-size:13px">Everything you need to get started, in one tiny bundle.</div>
+          <div class="stat-list">
+            <div class="stat">
+              <strong>99.9%</strong>
+              <small>Uptime</small>
+            </div>
+            <div class="stat">
+              <strong>1.2s</strong>
+              <small>Avg load</small>
+            </div>
+            <div class="stat">
+              <strong>10k+</strong>
+              <small>Teams onboarded</small>
+            </div>
+          </div>
+          <div style="margin-top:16px">
+            <button class="btn btn-ghost" style="width:100%">Request demo</button>
+          </div>
+        </aside>
+      </section>
+
+      <section id="features" class="features fade-up delay-3">
+        <h2 style="margin:18px 0 14px;font-family:Poppins;font-size:22px">Features that matter</h2>
+        <div class="features-grid">
+
+          <div class="feature">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6"/><path d="M6 8h12"/><path d="M6 12h12"/></svg>
+            <h4>Modular components</h4>
+            <p>Reusable building blocks with sensible defaults — ship pages quickly without losing control.</p>
+          </div>
+
+          <div class="feature">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a7.5 7.5 0 0 0 0-6"/></svg>
+            <h4>Performance first</h4>
+            <p>Optimized markup and minimal payloads — performance that your users will notice and appreciate.</p>
+          </div>
+
+          <div class="feature">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M6 8v8"/><path d="M18 8v8"/></svg>
+            <h4>Scales with you</h4>
+            <p>From solo projects to enterprise teams — components and layout stay consistent as needs grow.</p>
+          </div>
+
+          <div class="feature">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>
+            <h4>Accessible by default</h4>
+            <p>Semantic structure, keyboard-friendly controls, and focus states so everyone can interact.</p>
+          </div>
+
+          <div class="feature">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M7 21h10"/></svg>
+            <h4>Easy theming</h4>
+            <p>CSS variables make it simple to adapt the look for your brand — toggles, dark mode, and more.</p>
+          </div>
+
+          <div class="feature">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M3 6h18"/><path d="M3 18h18"/></svg>
+            <h4>Ready for production</h4>
+            <p>Well-structured HTML and clear CSS to jump straight into your CI/CD pipeline.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="pricing" style="margin-top:36px" class="fade-up">
+        <h3 style="font-family:Poppins;margin-bottom:12px">Simple pricing</h3>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px;padding:18px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,0.02)">
+            <strong>Starter</strong>
+            <div style="font-size:18px;margin:8px 0">Free</div>
+            <div style="color:var(--muted);font-size:13px">Basic building blocks, community support</div>
+            <div style="margin-top:12px"><button class="btn btn-primary">Get started</button></div>
+          </div>
+          <div style="flex:1;min-width:220px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)">
+            <strong>Pro</strong>
+            <div style="font-size:18px;margin:8px 0">$12 / month</div>
+            <div style="color:var(--muted);font-size:13px">Team collaboration & premium components</div>
+            <div style="margin-top:12px"><button class="btn btn-primary">Choose Pro</button></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer id="contact">
+      © <span id="year"></span> Mosaic — Crafted with care • <a href="#" style="color:inherit;opacity:.85;text-decoration:underline">Privacy</a>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // small progressive enhancement: reveal animations when JS present
+    document.querySelectorAll('.fade-up').forEach((el,i)=>{el.style.animationDelay = (i*0.06)+'s';el.classList.add('js-ready')});
+  </script>
+</body>
+</html>
